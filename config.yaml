@@ -1,0 +1,113 @@
+# =====================================================================
+# Configuration for: Diabetic Retinopathy Detection and Report Generation
+#                    Using Hybrid ResNet50 + CBAM
+#
+# Dataset paths are intentionally EMPTY. Fill them in here, or override on
+# the command line, e.g.
+#   python -m src.train --set data.aptos.root=/data/aptos2019
+# Every script checks that the paths exist and stops with a clear message
+# if they do not. Relative paths inside a dataset are resolved against its root.
+# =====================================================================
+
+project:
+  seed: 42
+  output_dir: outputs
+
+classes:
+  names: ["No DR", "Mild DR", "Moderate DR", "Severe DR", "Proliferative DR"]
+
+# ---------------------------------------------------------------- data
+data:
+  # APTOS 2019 Blindness Detection (Kaggle). Only train.csv has labels, so the
+  # labelled training set is split into train / val / test below.
+  aptos:
+    root: "/Users/mona/Downloads"                      # e.g. /data/aptos2019-blindness-detection
+    sources:
+      - labels_csv: "train.csv"
+        image_dir: "train_images"
+    id_col: "id_code"
+    label_col: "diagnosis"
+    gradable_col: null
+    drop_ungradable: false
+
+  # IDRiD, Sub-challenge B "Disease Grading" (516 images, grades 0-4).
+  # Both the official train and test parts are used purely as EXTERNAL test data.
+  # Verify folder / file names against your own download.
+  idrid:
+    root: "/Users/mona/Downloads"                      # e.g. /data/IDRiD
+    sources:
+      - labels_csv: "B. Disease Grading/2. Groundtruths/a. IDRiD_Disease Grading_Training Labels.csv"
+        image_dir: "B. Disease Grading/1. Original Images/a. Training Set"
+      - labels_csv: "B. Disease Grading/2. Groundtruths/b. IDRiD_Disease Grading_Testing Labels.csv"
+        image_dir: "B. Disease Grading/1. Original Images/b. Testing Set"
+    id_col: "Image name"
+    label_col: "Retinopathy grade"
+    gradable_col: null
+    drop_ungradable: false
+
+  # MESSIDOR-2 images + a CSV of verified DR grades (0-4). The original
+  # MESSIDOR-2 release does not ship DR grades; you must obtain a published
+  # grade file (e.g. adjudicated grades) and cite its source. Column names are
+  # configurable. If your CSV has a gradability column, set gradable_col.
+  messidor2:
+    root: "/Users/mona/Downloads/archive"                      # e.g. /data/messidor2
+    sources:
+      - labels_csv: "messidor_data.csv"
+        image_dir: "messidor-2/messidor-2/preprocess"
+    id_col: "id_code"
+    label_col: "diagnosis"
+    gradable_col: null
+    drop_ungradable: false
+
+# --------------------------------------------------------- preprocessing
+preprocessing:
+  image_size: 320                 # square side after crop + pad + resize
+  crop_black_borders: true
+  ben_graham: false               # Gaussian-blur subtraction; applied identically to ALL datasets if enabled
+  mean: [0.485, 0.456, 0.406]     # ImageNet statistics
+  std: [0.229, 0.224, 0.225]
+  min_image_side: 128             # images smaller than this are rejected during validation
+  check_decode: true              # fully decode each image once during validation
+  drop_exact_duplicates: true     # drop byte-identical duplicates within one dataset
+
+split:
+  val_size: 0.15
+  test_size: 0.15                 # stratified, seed-controlled; split CSVs are saved
+
+augmentation:
+  hflip: true
+  vflip: true
+  rotation_deg: 30
+  translate: 0.05
+  brightness: 0.2
+  contrast: 0.2
+  saturation: 0.1
+
+# ----------------------------------------------------------------- model
+model:
+  pretrained: true                # ImageNet weights (needs internet once); falls back to random init with a warning
+  cbam_stages: [1, 2, 3, 4]       # ResNet stages followed by a CBAM block
+  cbam_reduction: 16
+  cbam_kernel: 7
+  head_hidden: 512
+  dropout: 0.4
+
+# -------------------------------------------------------------- training
+train:
+  epochs: 40
+  batch_size: 16
+  num_workers: 4
+  lr_backbone: 1.0e-4
+  lr_new: 5.0e-4                  # CBAM + head
+  weight_decay: 1.0e-4
+  warmup_epochs: 2                # backbone frozen for the first N epochs
+  label_smoothing: 0.0
+  grad_clip: 1.0
+  amp: true                       # mixed precision, only used on CUDA
+  early_stop_patience: 8          # on validation QWK
+  # Class imbalance: none | class_weights | sampler | both
+  imbalance: "class_weights"
+  class_weight_power: 0.5         # 1.0 = inverse frequency, 0.5 = sqrt-inverse
+
+evaluation:
+  referable_threshold: 2          # grade >= 2 counts as referable DR (extra binary metrics)

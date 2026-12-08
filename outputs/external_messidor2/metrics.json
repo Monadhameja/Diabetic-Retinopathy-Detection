@@ -1,0 +1,130 @@
+{
+  "n_samples": 1744,
+  "class_distribution": {
+    "0": 1017,
+    "1": 270,
+    "2": 347,
+    "3": 75,
+    "4": 35
+  },
+  "prediction_distribution": {
+    "0": 1403,
+    "1": 126,
+    "2": 190,
+    "3": 16,
+    "4": 9
+  },
+  "accuracy": 0.6399082568807339,
+  "quadratic_weighted_kappa": 0.57541394642318,
+  "macro_precision": 0.615629549640316,
+  "macro_recall": 0.3421463224537872,
+  "macro_f1": 0.3823440799367666,
+  "weighted_precision": 0.5822772398913212,
+  "weighted_recall": 0.6399082568807339,
+  "weighted_f1": 0.5769771404183636,
+  "classes_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_class": {
+    "0": {
+      "precision": 0.7006414825374199,
+      "recall": 0.9665683382497542,
+      "f1": 0.812396694214876,
+      "support": 1017,
+      "n_predicted": 1403
+    },
+    "1": {
+      "precision": 0.0873015873015873,
+      "recall": 0.040740740740740744,
+      "f1": 0.05555555555555555,
+      "support": 270,
+      "n_predicted": 126
+    },
+    "2": {
+      "precision": 0.5263157894736842,
+      "recall": 0.2881844380403458,
+      "f1": 0.37243947858473,
+      "support": 347,
+      "n_predicted": 190
+    },
+    "3": {
+      "precision": 0.875,
+      "recall": 0.18666666666666668,
+      "f1": 0.3076923076923077,
+      "support": 75,
+      "n_predicted": 16
+    },
+    "4": {
+      "precision": 0.8888888888888888,
+      "recall": 0.22857142857142856,
+      "f1": 0.36363636363636365,
+      "support": 35,
+      "n_predicted": 9
+    }
+  },
+  "confusion_matrix": [
+    [
+      983,
+      17,
+      17,
+      0,
+      0
+    ],
+    [
+      257,
+      11,
+      2,
+      0,
+      0
+    ],
+    [
+      152,
+      94,
+      100,
+      0,
+      1
+    ],
+    [
+      4,
+      2,
+      55,
+      14,
+      0
+    ],
+    [
+      7,
+      2,
+      16,
+      2,
+      8
+    ]
+  ],
+  "referable_dr": {
+    "threshold_grade": 2,
+    "sensitivity": 0.4288840262582057,
+    "specificity": 0.9852369852369852,
+    "accuracy": 0.8394495412844036,
+    "auc": 0.8930493284979064
+  },
+  "meta": {
+    "dataset": "messidor2",
+    "checkpoint": "outputs/aptos/best_model.pt",
+    "checkpoint_sha256": "a5424228f70825c923fc1d63dbbb3a5fb9fe6b89af03dd18081493b7120fb5de",
+    "checkpoint_epoch": 10,
+    "weights_fingerprint": "7a8655695226fe9ff893a401a15803aed6e8e7782d9f802b162c44d4c3b4823e",
+    "label_table_report": {
+      "dataset": "messidor2",
+      "missing_image": 0,
+      "bad_label": 0,
+      "ungradable": 0,
+      "csv_rows": 1744,
+      "duplicate_ids_dropped": 0,
+      "usable_rows": 1744
+    },
+    "note": "Zero-shot evaluation: no training, fine-tuning or checkpoint selection on this dataset."
+  }
+}

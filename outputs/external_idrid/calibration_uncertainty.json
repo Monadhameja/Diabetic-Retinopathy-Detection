@@ -1,0 +1,10 @@
+{
+    "dataset": "external_idrid",
+    "samples": 193,
+    "binary_brier_score": 0.20185671637203115,
+    "binary_nll": 0.7000293615050412,
+    "binary_ece_10_bins": 0.21098840837822014,
+    "mean_5_class_confidence": 0.8201002148906594,
+    "mean_5_class_entropy": 0.4586662287927735,
+    "mean_normalized_5_class_entropy": 0.28498535125166186
+}

@@ -1,0 +1,10 @@
+{
+    "dataset": "external_messidor2",
+    "samples": 1287,
+    "binary_brier_score": 0.20819803619730184,
+    "binary_nll": 1.235373863439492,
+    "binary_ece_10_bins": 0.20315718883723893,
+    "mean_5_class_confidence": 0.9593519805971865,
+    "mean_5_class_entropy": 0.12302408688432195,
+    "mean_normalized_5_class_entropy": 0.07643916297352618
+}

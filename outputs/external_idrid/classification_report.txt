@@ -1,0 +1,17 @@
+IDRiD external test
+Samples: 516
+Accuracy: 0.5058
+Quadratic Weighted Kappa: 0.7158
+Classes with ground-truth samples: [0, 1, 2, 3, 4]
+
+                  precision    recall  f1-score   support
+
+           No DR     0.8289    0.7500    0.7875       168
+         Mild DR     0.1000    0.4400    0.1630        25
+     Moderate DR     0.5124    0.6131    0.5583       168
+       Severe DR     0.3611    0.1398    0.2016        93
+Proliferative DR     0.4706    0.1290    0.2025        62
+
+        accuracy                         0.5058       516
+       macro avg     0.4546    0.4144    0.3826       516
+    weighted avg     0.5632    0.5058    0.5067       516

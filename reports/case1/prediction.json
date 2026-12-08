@@ -1,0 +1,13 @@
+{
+  "image": "46923eea9a4e.png",
+  "pred": 2,
+  "class": "Moderate DR",
+  "confidence": 0.6947051882743835,
+  "probabilities": {
+    "No DR": 8.28719639685005e-05,
+    "Mild DR": 0.12860983610153198,
+    "Moderate DR": 0.6947051882743835,
+    "Severe DR": 0.07141667604446411,
+    "Proliferative DR": 0.10518553853034973
+  }
+}

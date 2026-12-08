@@ -1,0 +1,17 @@
+MESSIDOR-2 external test
+Samples: 1744
+Accuracy: 0.6399
+Quadratic Weighted Kappa: 0.5754
+Classes with ground-truth samples: [0, 1, 2, 3, 4]
+
+                  precision    recall  f1-score   support
+
+           No DR     0.7006    0.9666    0.8124      1017
+         Mild DR     0.0873    0.0407    0.0556       270
+     Moderate DR     0.5263    0.2882    0.3724       347
+       Severe DR     0.8750    0.1867    0.3077        75
+Proliferative DR     0.8889    0.2286    0.3636        35
+
+        accuracy                         0.6399      1744
+       macro avg     0.6156    0.3421    0.3823      1744
+    weighted avg     0.5823    0.6399    0.5770      1744

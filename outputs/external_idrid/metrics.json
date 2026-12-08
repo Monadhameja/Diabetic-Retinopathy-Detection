@@ -1,0 +1,130 @@
+{
+  "n_samples": 516,
+  "class_distribution": {
+    "0": 168,
+    "1": 25,
+    "2": 168,
+    "3": 93,
+    "4": 62
+  },
+  "prediction_distribution": {
+    "0": 152,
+    "1": 110,
+    "2": 201,
+    "3": 36,
+    "4": 17
+  },
+  "accuracy": 0.5058139534883721,
+  "quadratic_weighted_kappa": 0.7158273381294964,
+  "macro_precision": 0.454616905154311,
+  "macro_recall": 0.4143824884792626,
+  "macro_f1": 0.3825621157570618,
+  "weighted_precision": 0.563202546618433,
+  "weighted_recall": 0.5058139534883721,
+  "weighted_f1": 0.5067128682792268,
+  "classes_present": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_class": {
+    "0": {
+      "precision": 0.8289473684210527,
+      "recall": 0.75,
+      "f1": 0.7875,
+      "support": 168,
+      "n_predicted": 152
+    },
+    "1": {
+      "precision": 0.1,
+      "recall": 0.44,
+      "f1": 0.16296296296296298,
+      "support": 25,
+      "n_predicted": 110
+    },
+    "2": {
+      "precision": 0.5124378109452736,
+      "recall": 0.6130952380952381,
+      "f1": 0.5582655826558266,
+      "support": 168,
+      "n_predicted": 201
+    },
+    "3": {
+      "precision": 0.3611111111111111,
+      "recall": 0.13978494623655913,
+      "f1": 0.20155038759689922,
+      "support": 93,
+      "n_predicted": 36
+    },
+    "4": {
+      "precision": 0.47058823529411764,
+      "recall": 0.12903225806451613,
+      "f1": 0.20253164556962025,
+      "support": 62,
+      "n_predicted": 17
+    }
+  },
+  "confusion_matrix": [
+    [
+      126,
+      38,
+      3,
+      0,
+      1
+    ],
+    [
+      13,
+      11,
+      1,
+      0,
+      0
+    ],
+    [
+      10,
+      53,
+      103,
+      2,
+      0
+    ],
+    [
+      0,
+      5,
+      67,
+      13,
+      8
+    ],
+    [
+      3,
+      3,
+      27,
+      21,
+      8
+    ]
+  ],
+  "referable_dr": {
+    "threshold_grade": 2,
+    "sensitivity": 0.7708978328173375,
+    "specificity": 0.9740932642487047,
+    "accuracy": 0.8468992248062015,
+    "auc": 0.9586775533775004
+  },
+  "meta": {
+    "dataset": "idrid",
+    "checkpoint": "outputs/aptos/best_model.pt",
+    "checkpoint_sha256": "a5424228f70825c923fc1d63dbbb3a5fb9fe6b89af03dd18081493b7120fb5de",
+    "checkpoint_epoch": 10,
+    "weights_fingerprint": "7a8655695226fe9ff893a401a15803aed6e8e7782d9f802b162c44d4c3b4823e",
+    "label_table_report": {
+      "dataset": "idrid",
+      "missing_image": 0,
+      "bad_label": 0,
+      "ungradable": 0,
+      "csv_rows": 516,
+      "duplicate_ids_dropped": 0,
+      "usable_rows": 516
+    },
+    "note": "Zero-shot evaluation: no training, fine-tuning or checkpoint selection on this dataset."
+  }
+}
